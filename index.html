@@ -3,76 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Riverbend Insurance Agency — Performance Reviews</title>
+<title>Riverbend Insurance Agency — Performance Reports</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#057BE5; --navy:#00172D; --navy-deep:#001020; --mint:#3BEECA;
+  --blue:#057BE5; --blue-hover:#0C6EC5; --sky:#308ED6; --mint:#3BEECA; --mint-d:#0fae8f;
+  --navy:#00172D; --navy-2:#062c4e;
   --ink:#0F1B2D; --body:#2B3442; --muted:#6A7482;
-  --white:#fff; --gray:#EFF2F7; --line:#E2E8F0;
+  --white:#fff; --off:#F8FAFC; --gray:#EFF2F7; --divider:#EDF1F5; --line:#E2E8F0;
+  --green:#22A06B; --green-bg:#DEF5EA;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html{-webkit-font-smoothing:antialiased;}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--gray);color:var(--body);line-height:1.55;}
-.top{background:var(--navy);color:#cfe0ee;padding:22px 48px;display:flex;align-items:center;justify-content:space-between;}
-.top img{height:24px;}
-.top .r{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;}
-.wrap{max-width:980px;margin:0 auto;padding:56px 48px 80px;}
-.lead{max-width:720px;margin-bottom:40px;}
-.lead .eb{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);}
-.lead h1{font-size:38px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.08;margin:14px 0 14px;}
-.lead p{font-size:15.5px;color:var(--body);line-height:1.6;}
+.shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:288px 1fr;min-height:100vh;background:var(--white);}
 
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
-.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 4px 16px rgba(0,23,45,.06);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,23,45,.12);}
-.card .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);}
-.card h3{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 8px;letter-spacing:-.01em;}
-.card p{font-size:13.5px;color:var(--muted);line-height:1.55;flex:1;margin-bottom:18px;}
-.card a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:11px 18px;border-radius:9px;transition:background .15s;align-self:flex-start;}
-.card a.btn:hover{background:#0C6EC5;}
-.note{margin-top:42px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;max-width:720px;}
-@media(max-width:760px){ .grid{grid-template-columns:1fr;} .wrap{padding:40px 24px 60px;} .top{padding:20px 24px;} }
+/* ---------- Sidebar (matches the report sidebars) ---------- */
+.side{background:var(--navy);color:#cfe0ee;padding:34px 30px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;}
+.side .logo{height:30px;align-self:flex-start;margin-bottom:38px;}
+.side .eb{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2D90EE;}
+.side h1{font-size:27px;font-weight:900;color:#fff;line-height:1.08;letter-spacing:-.02em;margin:10px 0 14px;}
+.side .who{font-size:13px;color:#a7c2da;line-height:1.6;}
+.side .who b{color:#fff;font-weight:600;}
+.side nav{margin-top:38px;display:flex;flex-direction:column;gap:2px;}
+.side nav a{font-size:13.5px;color:#9fbcd6;text-decoration:none;padding:9px 12px;border-radius:8px;display:flex;align-items:center;gap:11px;transition:background .15s,color .15s;}
+.side nav a:hover{background:rgba(255,255,255,.06);color:#fff;}
+.side nav a .num{font-size:11px;font-weight:800;color:#3a6386;font-variant-numeric:tabular-nums;width:18px;flex-shrink:0;transition:color .15s;}
+.side nav a:hover .num{color:var(--mint);}
+.side .foot{margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#6f93b3;line-height:1.6;}
+
+/* ---------- Main ---------- */
+.main{background:var(--gray);padding:46px 52px 64px;}
+
+/* ---------- Package header card ---------- */
+.package{background:var(--off);border:1px solid var(--line);border-radius:16px;padding:30px 34px;margin-bottom:30px;}
+.package .eb{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+.package h2{font-size:30px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.1;margin:12px 0 14px;}
+.package p{font-size:14.5px;color:var(--body);line-height:1.62;max-width:760px;}
+.package p b{color:var(--ink);font-weight:700;}
+
+/* ---------- Report cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.rcard{position:relative;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px 30px 26px;box-shadow:0 4px 16px rgba(0,23,45,.05);display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s;scroll-margin-top:24px;}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,23,45,.12);}
+.rcard::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent,var(--blue));}
+.rcard .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:30px;border-radius:8px;background:var(--accent-bg,#E6F1FD);color:var(--accent,var(--blue));font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;}
+.rcard .tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:18px;}
+.rcard h3{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin:7px 0 10px;}
+.rcard .desc{font-size:13.5px;color:var(--muted);line-height:1.58;flex:1;}
+.rcard .pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px;}
+.rcard .pills span{font-size:11.5px;font-weight:600;color:var(--body);background:var(--gray);border-radius:999px;padding:6px 12px;}
+.rcard .open{align-self:flex-start;font-size:14px;font-weight:700;color:var(--accent,var(--blue));text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .15s;}
+.rcard .open:hover{gap:10px;}
+
+.rcard.a-blue{--accent:var(--blue);--accent-bg:#E6F1FD;}
+.rcard.a-green{--accent:var(--green);--accent-bg:var(--green-bg);}
+
+.botnote{margin-top:30px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;}
+.botnote b{color:var(--body);font-weight:700;}
+
+@media(max-width:1100px){
+  .grid{grid-template-columns:1fr;}
+  .rcard .desc{flex:none;}
+}
+@media(max-width:820px){
+  .shell{grid-template-columns:1fr;}
+  .side{position:static;height:auto;}
+  .main{padding:34px 26px 50px;}
+  .package h2{font-size:26px;}
+}
 </style>
 </head>
 <body>
-<div class="top">
-  <img src="assets/goal-wordmark-white.svg" alt="GOAL">
-  <div class="r">Riverbend Insurance Agency &middot; Performance Review</div>
-</div>
-<div class="wrap">
-  <div class="lead">
-    <div class="eb">Account Review &middot; June 11, 2026</div>
-    <h1>Performance reviews</h1>
-    <p>Three reports: Auto (MN) and Home (MN), covering June 2 &ndash; June 11, 2026, plus a Commercial (MN) campaign plan.</p>
-  </div>
+<div class="shell">
+  <aside class="side">
+    <img class="logo" src="assets/goal-wordmark-white.svg" alt="GOAL">
+    <div class="eb">Performance Reports</div>
+    <h1>Riverbend Insurance Agency</h1>
+    <div class="who">Prepared for <b>Mandi Bedbury</b><br>Minneapolis, MN &middot; Home, Auto &amp; Commercial<br>Review of June 11, 2026</div>
+    <nav>
+      <a href="#r1"><span class="num">01</span>Auto Performance Review</a>
+      <a href="#r2"><span class="num">02</span>Home Performance Review</a>
+      <a href="#r3"><span class="num">03</span>Commercial Campaign Plan</a>
+    </nav>
+    <div class="foot">GOAL Performance Marketing<br>Conversion metrics calculated on leads and calls, not clicks.</div>
+  </aside>
 
-  <div class="grid">
-    <div class="card">
-      <div class="tag">Auto &middot; Minnesota</div>
-      <h3>Auto Performance Review</h3>
-      <p>1,626 shopper searches &middot; 21 leads &amp; calls &middot; 16 contacted &middot; 7 quoted &middot; $170.26 spend.</p>
-      <a class="btn" href="reports/auto-mn-performance-review.html">Open report &rarr;</a>
+  <main class="main">
+    <div class="package">
+      <div class="eb">Account Review &middot; June 11, 2026</div>
+      <h2>June 11 review package</h2>
+      <p>Three reports for the <b>June 11, 2026</b> review of Riverbend's Minnesota book — an Auto and a Home performance review covering <b>June 2 &ndash; June 11, 2026</b>, plus a new Commercial-lines campaign plan. Open any report below.</p>
     </div>
 
-    <div class="card">
-      <div class="tag">Home &middot; Minnesota</div>
-      <h3>Home Performance Review</h3>
-      <p>760 shopper searches &middot; 28 leads &amp; calls &middot; 22 contacted &middot; 8 quoted &middot; $372.43 spend.</p>
-      <a class="btn" href="reports/home-mn-performance-review.html">Open report &rarr;</a>
+    <div class="grid">
+      <!-- 01 · Auto -->
+      <div class="rcard a-blue" id="r1">
+        <div class="num">01</div>
+        <div class="tag">Auto MN &middot; Performance Review</div>
+        <h3>Auto Performance Review</h3>
+        <p class="desc">1,626 shopper searches, 21 leads &amp; calls, 7 quoted, and $170.26 spend over the period — with KPIs, the conversion funnel, source mix, and shopper profile.</p>
+        <div class="pills"><span>Funnel + source mix</span><span>Shopper profile</span><span>Recommendations</span></div>
+        <a class="open" href="reports/auto-mn-performance-review.html">Open report &rarr;</a>
+      </div>
+
+      <!-- 02 · Home -->
+      <div class="rcard a-blue" id="r2">
+        <div class="num">02</div>
+        <div class="tag">Home MN &middot; Performance Review</div>
+        <h3>Home Performance Review</h3>
+        <p class="desc">760 shopper searches, 28 leads &amp; calls, 8 quoted, and $372.43 spend over the period — with KPIs, the conversion funnel, source mix, and shopper profile.</p>
+        <div class="pills"><span>Funnel + source mix</span><span>Shopper profile</span><span>Recommendations</span></div>
+        <a class="open" href="reports/home-mn-performance-review.html">Open report &rarr;</a>
+      </div>
+
+      <!-- 03 · Commercial -->
+      <div class="rcard a-green" id="r3">
+        <div class="num">03</div>
+        <div class="tag">Commercial MN &middot; Campaign Plan</div>
+        <h3>Commercial Campaign Plan</h3>
+        <p class="desc">A new MN commercial-lines campaign — 1st-position target at an $8.24 base bid against a ~10 clicks/day market, with the market landscape, build, and two budget strategies.</p>
+        <div class="pills"><span>Market landscape</span><span>Targeting &amp; build</span><span>Two strategies</span></div>
+        <a class="open" href="reports/commercial-mn-campaign-plan.html">Open report &rarr;</a>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="tag">Commercial &middot; Minnesota</div>
-      <h3>Commercial Campaign Plan</h3>
-      <p>New MN commercial-lines campaign &middot; 1st-position target &middot; $8.24 base bid &middot; ~10 clicks/day market &middot; two budget strategies.</p>
-      <a class="btn" href="reports/commercial-mn-campaign-plan.html">Open report &rarr;</a>
-    </div>
-  </div>
-
-  <div class="note">Reports are updated before each review and print cleanly to PDF.</div>
+    <div class="botnote">Reports reflect GOAL Platform data and are updated before each review. Each report is self-contained and prints cleanly to PDF.</div>
+  </main>
 </div>
 </body>
 </html>
