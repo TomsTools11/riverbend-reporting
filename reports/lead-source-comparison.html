@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riverbend Insurance Agency — Lead Source Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#057BE5; --blue-hover:#0C6EC5; --sky:#308ED6; --mint:#3BEECA; --mint-d:#0fae8f;
+  --navy:#00172D; --navy-2:#062c4e; --navy-deep:#001020;
+  --ink:#0F1B2D; --body:#2B3442; --muted:#6A7482;
+  --white:#fff; --off:#F8FAFC; --gray:#EFF2F7; --divider:#EDF1F5; --line:#E2E8F0;
+  --success:#2BBF7A; --warning:#F0A93B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--gray);color:var(--body);line-height:1.55;}
+.shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:288px 1fr;min-height:100vh;background:var(--white);}
+
+/* ---------- Sidebar ---------- */
+.side{background:var(--navy);color:#cfe0ee;padding:34px 30px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;}
+.side .back{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:12.5px;font-weight:600;color:#9fbcd6;text-decoration:none;padding:7px 13px;margin-bottom:26px;border:1px solid rgba(255,255,255,.16);border-radius:8px;transition:background .15s,color .15s,border-color .15s;}
+.side .back:hover{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.32);}
+.side .logo{height:30px;align-self:flex-start;margin-bottom:38px;}
+.side .eb{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2D90EE;}
+.side h1{font-size:27px;font-weight:900;color:#fff;line-height:1.08;letter-spacing:-.02em;margin:10px 0 14px;}
+.side .who{font-size:13px;color:#a7c2da;line-height:1.6;}
+.side .who b{color:#fff;font-weight:600;}
+.side nav{margin-top:38px;display:flex;flex-direction:column;gap:2px;}
+.side nav a{font-size:13.5px;color:#9fbcd6;text-decoration:none;padding:9px 12px;border-radius:8px;display:flex;align-items:center;gap:11px;transition:background .15s,color .15s;}
+.side nav a:hover{background:rgba(255,255,255,.06);color:#fff;text-decoration:none;}
+.side nav a .dot{width:6px;height:6px;border-radius:50%;background:#3a6386;flex-shrink:0;}
+.side nav a:hover .dot{background:var(--mint);}
+.side .foot{margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#6f93b3;line-height:1.6;}
+
+/* ---------- Main ---------- */
+.main{padding:46px 52px 60px;}
+.block{margin-bottom:46px;scroll-margin-top:24px;}
+.bhead{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.bhead .ix{font-size:12px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;background:#E6F1FD;padding:4px 9px;border-radius:6px;}
+.bhead h2{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.01em;}
+.bhead p{font-size:13.5px;color:var(--muted);margin-top:3px;}
+
+/* ---------- Exec ---------- */
+.exec{background:var(--off);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:46px;}
+.exec p{font-size:15.5px;line-height:1.62;color:var(--body);}
+.exec p b{color:var(--ink);font-weight:700;}
+
+/* ---------- KPI cards ---------- */
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.kc{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--white);}
+.kc .v{font-size:26px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1;}
+.kc .k{font-size:12.5px;color:var(--body);font-weight:600;margin-top:9px;}
+.kc .d{font-size:11.5px;color:var(--muted);margin-top:2px;}
+
+/* ---------- Panels ---------- */
+.stack{display:grid;gap:18px;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.split3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.panel{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--white);overflow-x:auto;}
+.panel .pt{font-size:13px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.04em;margin-bottom:18px;}
+.panel .pt small{display:block;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:3px;}
+.mix{display:flex;align-items:center;gap:48px;}
+.donut{position:relative;width:180px;height:180px;flex-shrink:0;}
+.donut .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.donut .center .n{font-size:38px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1;}
+.donut .center .l{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:2px;text-align:center;line-height:1.35;}
+.legend{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:12px;}
+.legend .li{display:flex;align-items:center;gap:9px;font-size:13.5px;}
+.legend .li .sw{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.legend .li .nm{color:var(--body);font-weight:500;}
+.legend .li .vl{margin-left:auto;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+.ltable{width:100%;border-collapse:collapse;}
+.ltable th{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:0 0 12px;border-bottom:1px solid var(--line);line-height:1.35;}
+.ltable th.r,.ltable td.r{text-align:right;padding-right:18px;}
+.ltable td{padding:13px 0;border-bottom:1px solid var(--divider);font-size:13.5px;color:var(--body);vertical-align:middle;}
+.ltable tr:last-child td{border-bottom:none;}
+.ltable .nm{font-weight:800;color:var(--ink);font-size:13.5px;display:flex;align-items:center;gap:9px;white-space:nowrap;}
+.ltable .nm .bd{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ltable .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-top:5px;}
+.tag.blue{background:#E3F0FD;color:var(--blue-hover);} .tag.mint{background:#D6F7EE;color:var(--mint-d);} .tag.amber{background:#FDF0DA;color:#9a6712;} .tag.gray{background:#EDF1F5;color:#5a6673;}
+.ltable .big{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.ltable .sub{font-size:12.5px;color:var(--muted);line-height:1.5;}
+.ltable tr.tot td{border-top:2px solid var(--line);border-bottom:none;padding-top:15px;}
+.ltable tr.tot .nm,.ltable tr.tot .big{color:var(--ink);}
+.stable{min-width:760px;}
+
+/* ---------- Comparison bars ---------- */
+.abar{display:flex;align-items:center;gap:12px;margin-bottom:9px;}
+.abar .lab{width:118px;flex-shrink:0;text-align:left;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.abar .tr{flex:1;min-width:40px;height:26px;background:var(--gray);border-radius:6px;overflow:hidden;}
+.abar .tr i{display:block;height:100%;border-radius:6px;width:0;background:var(--sky);transition:width 1.1s cubic-bezier(.2,.7,.2,1);}
+.abar .vl{width:40px;flex-shrink:0;font-size:13px;color:var(--ink);font-weight:800;text-align:right;font-variant-numeric:tabular-nums;}
+.abar .vl2{width:56px;flex-shrink:0;font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+.abar.ahead .lab,.abar.ahead .vl,.abar.ahead .vl2{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.pnote{font-size:12px;color:var(--muted);line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px solid var(--divider);}
+.pnote b{color:var(--ink);font-weight:700;}
+
+/* ---------- Funnel ---------- */
+.fpanel{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--white);}
+.fpanel .pt{font-size:13px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.fpanel .ps{font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:18px;}
+.fstep{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.fstep .lab{width:84px;flex-shrink:0;text-align:left;font-size:12px;font-weight:600;color:var(--ink);}
+.fbar{flex:1;min-width:40px;height:30px;background:var(--gray);border-radius:7px;overflow:hidden;}
+.fbar i{display:block;height:100%;border-radius:7px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);}
+.fstep .cnt{width:40px;flex-shrink:0;font-size:14px;font-weight:900;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.fstep .pct{width:54px;flex-shrink:0;font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+.fnote{font-size:12px;color:var(--muted);line-height:1.55;margin-top:14px;padding-top:13px;border-top:1px solid var(--divider);}
+.fnote b{color:var(--ink);font-weight:700;}
+
+/* ---------- Recommendations ---------- */
+.plan{border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.pstep{display:flex;gap:18px;padding:20px 24px;border-top:1px solid var(--divider);background:var(--white);}
+.pstep:first-child{border-top:none;}
+.pstep .num{flex-shrink:0;width:36px;height:36px;border-radius:9px;background:#E6F1FD;color:var(--blue);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;}
+.pstep .h{font-size:15px;font-weight:800;color:var(--ink);}
+.pstep .b{font-size:13.5px;color:var(--body);line-height:1.55;margin-top:3px;}
+.pstep .b b{color:var(--ink);font-weight:700;}
+
+@media print{
+  body{background:#fff;} .shell{display:block;max-width:none;}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:20px 30px;}
+  .side nav,.side .foot,.side .back{display:none;} .side h1{margin:0;}
+  .kc,.fpanel,.panel,.plan,.split3{break-inside:avoid;}
+}
+@media(max-width:1100px){ .split3{grid-template-columns:1fr;} }
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;}
+  .side{position:static;height:auto;}
+  .side nav{display:none;}
+  .main{padding:32px 22px;}
+  .kgrid{grid-template-columns:1fr 1fr;}
+  .split{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .kgrid{grid-template-columns:1fr;}
+  .mix{flex-direction:column;gap:24px;}
+  .donut{margin:0 auto;}
+  .legend{width:100%;grid-template-columns:1fr;}
+  .abar .lab{width:92px;}
+}
+</style>
+</head>
+<body>
+<div class="shell" data-screen-label="Dashboard report">
+
+  <aside class="side">
+    <a class="back" href="../index.html">&larr; All reports</a>
+    <img class="logo" src="../assets/goal-wordmark-white.svg" alt="GOAL">
+    <div class="eb">Lead Source Comparison</div>
+    <h1>Riverbend Insurance Agency</h1>
+    <div class="who">Prepared for <b>Mandi Bedbury</b><br>Minneapolis, MN<br>May 1 &ndash; July 9, 2026</div>
+    <nav>
+      <a href="#s1"><span class="dot"></span>Key metrics</a>
+      <a href="#s2"><span class="dot"></span>Personal Lines source mix</a>
+      <a href="#s3"><span class="dot"></span>Contacted, quoted, sold</a>
+      <a href="#s4"><span class="dot"></span>Stage-by-stage funnel</a>
+      <a href="#s5"><span class="dot"></span>Like-for-like window</a>
+      <a href="#s6"><span class="dot"></span>Commercial and Life</a>
+      <a href="#s7"><span class="dot"></span>Recommendations</a>
+    </nav>
+    <div class="foot">GOAL Performance Marketing<br>All conversion metrics calculated on leads, not clicks.</div>
+  </aside>
+
+  <main class="main">
+
+    <div class="exec">
+      <p>May 1 &ndash; July 9, 2026: <b>378 leads</b> across eight sources. <b>264 contacted</b> (69.84%), <b>97 quoted</b> (25.66%), and <b>11 policies bound</b>. The book splits into 332 Personal Lines leads, 32 Commercial, and 14 Life. Source comparisons are reported separately by pipeline because two sources deliver into a single pipeline only.</p>
+    </div>
+
+    <section class="block" id="s1">
+      <div class="bhead"><span class="ix">01</span><div><h2>Key metrics</h2><p>All pipelines &middot; May 1 &ndash; July 9, 2026</p></div></div>
+      <div class="kgrid">
+        <div class="kc"><div class="v">378</div><div class="k">Leads</div><div class="d">Eight sources &middot; three pipelines</div></div>
+        <div class="kc"><div class="v">69.84%</div><div class="k">Contact rate</div><div class="d">264 of 378 leads</div></div>
+        <div class="kc"><div class="v">25.66%</div><div class="k">Quote rate</div><div class="d">97 of 378 leads</div></div>
+        <div class="kc"><div class="v">11</div><div class="k">Policies bound</div><div class="d">11.34% of 97 quotes</div></div>
+      </div>
+    </section>
+
+    <section class="block" id="s2">
+      <div class="bhead"><span class="ix">02</span><div><h2>Personal Lines source mix</h2><p>332 leads &middot; May 1 &ndash; July 9, 2026</p></div></div>
+      <div class="stack">
+        <div class="panel">
+          <div class="pt">Share of Personal Lines leads</div>
+          <div class="mix">
+            <div class="donut">
+              <svg viewBox="0 0 42 42" width="180" height="180">
+                <circle cx="21" cy="21" r="15.915" fill="none" stroke="#EFF2F7" stroke-width="6"></circle>
+                <circle class="seg" cx="21" cy="21" r="15.915" fill="none" stroke="#057BE5" stroke-width="6" stroke-dasharray="0 100" data-dash="40.66" data-offset="0" transform="rotate(-90 21 21)"></circle>
+                <circle class="seg" cx="21" cy="21" r="15.915" fill="none" stroke="#2D90EE" stroke-width="6" stroke-dasharray="0 100" data-dash="32.83" data-offset="40.66" transform="rotate(-90 21 21)"></circle>
+                <circle class="seg" cx="21" cy="21" r="15.915" fill="none" stroke="#5BA7E6" stroke-width="6" stroke-dasharray="0 100" data-dash="12.35" data-offset="73.49" transform="rotate(-90 21 21)"></circle>
+                <circle class="seg" cx="21" cy="21" r="15.915" fill="none" stroke="#9CC4EC" stroke-width="6" stroke-dasharray="0 100" data-dash="6.63" data-offset="85.84" transform="rotate(-90 21 21)"></circle>
+                <circle class="seg" cx="21" cy="21" r="15.915" fill="none" stroke="#0C5FB0" stroke-width="6" stroke-dasharray="0 100" data-dash="2.71" data-offset="92.47" transform="rotate(-90 21 21)"></circle>
+                <circle class="seg" cx="21" cy="21" r="15.915" fill="none" stroke="#0A3A6B" stroke-width="6" stroke-dasharray="0 100" data-dash="2.71" data-offset="95.18" transform="rotate(-90 21 21)"></circle>
+                <circle class="seg" cx="21" cy="21" r="15.915" fill="none" stroke="#A7B2C2" stroke-width="6" stroke-dasharray="0 100" data-dash="2.11" data-offset="97.89" transform="rotate(-90 21 21)"></circle>
+              </svg>
+              <div class="center"><div class="n">332</div><div class="l">Personal Lines<br>leads</div></div>
+            </div>
+            <div class="legend">
+              <div class="li"><span class="sw" style="background:#057BE5"></span><span class="nm">GOAL</span><span class="vl">135</span></div>
+              <div class="li"><span class="sw" style="background:#2D90EE"></span><span class="nm">AllWeb</span><span class="vl">109</span></div>
+              <div class="li"><span class="sw" style="background:#5BA7E6"></span><span class="nm">EverQuote</span><span class="vl">41</span></div>
+              <div class="li"><span class="sw" style="background:#9CC4EC"></span><span class="nm">MediaAlpha</span><span class="vl">22</span></div>
+              <div class="li"><span class="sw" style="background:#0C5FB0"></span><span class="nm">Smart Financial</span><span class="vl">9</span></div>
+              <div class="li"><span class="sw" style="background:#0A3A6B"></span><span class="nm">QuoteWizard</span><span class="vl">9</span></div>
+              <div class="li"><span class="sw" style="background:#A7B2C2"></span><span class="nm">Agency-generated</span><span class="vl">7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <table class="ltable stable">
+            <thead><tr>
+              <th>Source</th>
+              <th class="r">Leads</th>
+              <th class="r">Contacted</th>
+              <th class="r">Quoted</th>
+              <th class="r">Policies<br>sold</th>
+              <th class="r">Contact<br>rate</th>
+              <th class="r">Quote<br>rate</th>
+              <th class="r">Quote to<br>bind</th>
+              <th class="r">Median<br>lead age</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="nm"><span class="bd" style="background:#057BE5"></span>GOAL</div><span class="tag blue">Jun 2 &ndash; Jul 9</span></td>
+                <td class="r"><span class="big">135</span></td>
+                <td class="r"><span class="big">118</span></td>
+                <td class="r"><span class="big">48</span></td>
+                <td class="r"><span class="big">3</span></td>
+                <td class="r"><span class="big">87.41%</span></td>
+                <td class="r"><span class="big">35.56%</span></td>
+                <td class="r"><span class="big">6.25%</span></td>
+                <td class="r"><span class="big">24d</span></td>
+              </tr>
+              <tr>
+                <td><div class="nm"><span class="bd" style="background:#2D90EE"></span>AllWeb</div><span class="tag blue">May 5 &ndash; Jul 6</span></td>
+                <td class="r"><span class="big">109</span></td>
+                <td class="r"><span class="big">62</span></td>
+                <td class="r"><span class="big">13</span></td>
+                <td class="r"><span class="big">0</span></td>
+                <td class="r"><span class="big">56.88%</span></td>
+                <td class="r"><span class="big">11.93%</span></td>
+                <td class="r"><span class="big">&mdash;</span></td>
+                <td class="r"><span class="big">37d</span></td>
+              </tr>
+              <tr>
+                <td><div class="nm"><span class="bd" style="background:#5BA7E6"></span>EverQuote</div><span class="tag blue">Jun 8 &ndash; Jul 8</span></td>
+                <td class="r"><span class="big">41</span></td>
+                <td class="r"><span class="big">31</span></td>
+                <td class="r"><span class="big">12</span></td>
+                <td class="r"><span class="big">1</span></td>
+                <td class="r"><span class="big">75.61%</span></td>
+                <td class="r"><span class="big">29.27%</span></td>
+                <td class="r"><span class="big">8.33%</span></td>
+                <td class="r"><span class="big">17d</span></td>
+              </tr>
+              <tr>
+                <td><div class="nm"><span class="bd" style="background:#9CC4EC"></span>MediaAlpha</div><span class="tag gray">May 4 &ndash; Jun 6</span></td>
+                <td class="r"><span class="big">22</span></td>
+                <td class="r"><span class="big">9</span></td>
+                <td class="r"><span class="big">4</span></td>
+                <td class="r"><span class="big">0</span></td>
+                <td class="r"><span class="big">40.91%</span></td>
+                <td class="r"><span class="big">18.18%</span></td>
+                <td class="r"><span class="big">&mdash;</span></td>
+                <td class="r"><span class="big">57d</span></td>
+              </tr>
+              <tr>
+                <td><div class="nm"><span class="bd" style="background:#0C5FB0"></span>Smart Financial</div><span class="tag amber">Small sample</span></td>
+                <td class="r"><span class="big">9</span></td>
+                <td class="r"><span class="big">7</span></td>
+                <td class="r"><span class="big">3</span></td>
+                <td class="r"><span class="big">0</span></td>
+                <td class="r"><span class="big">77.78%</span></td>
+                <td class="r"><span class="big">33.33%</span></td>
+                <td class="r"><span class="big">&mdash;</span></td>
+                <td class="r"><span class="big">22d</span></td>
+              </tr>
+              <tr>
+                <td><div class="nm"><span class="bd" style="background:#0A3A6B"></span>QuoteWizard</div><span class="tag amber">2-day window</span></td>
+                <td class="r"><span class="big">9</span></td>
+                <td class="r"><span class="big">5</span></td>
+                <td class="r"><span class="big">2</span></td>
+                <td class="r"><span class="big">0</span></td>
+                <td class="r"><span class="big">55.56%</span></td>
+                <td class="r"><span class="big">22.22%</span></td>
+                <td class="r"><span class="big">&mdash;</span></td>
+                <td class="r"><span class="big">1d</span></td>
+              </tr>
+              <tr>
+                <td><div class="nm"><span class="bd" style="background:#A7B2C2"></span>Agency-generated</div><span class="tag amber">Small sample</span></td>
+                <td class="r"><span class="big">7</span></td>
+                <td class="r"><span class="big">5</span></td>
+                <td class="r"><span class="big">3</span></td>
+                <td class="r"><span class="big">2</span></td>
+                <td class="r"><span class="big">71.43%</span></td>
+                <td class="r"><span class="big">42.86%</span></td>
+                <td class="r"><span class="big">66.67%</span></td>
+                <td class="r"><span class="big">35d</span></td>
+              </tr>
+              <tr class="tot">
+                <td><div class="nm">Total</div></td>
+                <td class="r"><span class="big">332</span></td>
+                <td class="r"><span class="big">237</span></td>
+                <td class="r"><span class="big">85</span></td>
+                <td class="r"><span class="big">6</span></td>
+                <td class="r"><span class="big">71.39%</span></td>
+                <td class="r"><span class="big">25.60%</span></td>
+                <td class="r"><span class="big">7.06%</span></td>
+                <td class="r"><span class="big">27d</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pnote">Agency-generated groups referrals, walk-ins, call-ins, and Facebook: 7 leads. Median lead age is measured to July 9, 2026. <b>162 of 332</b> Personal Lines leads carry an Open status: GOAL 89, AllWeb 35, EverQuote 22, QuoteWizard 6, Smart Financial 5, MediaAlpha 4, Agency-generated 1. Policy counts move as open leads resolve. Vendor ad spend is not included in this export, so cost per policy is not reported.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="s3">
+      <div class="bhead"><span class="ix">03</span><div><h2>Contacted, quoted, sold</h2><p>Personal Lines &middot; May 1 &ndash; July 9, 2026</p></div></div>
+      <div class="split3">
+
+        <div class="panel">
+          <div class="pt">Contacted<small>237 leads contacted</small></div>
+          <div class="abar ahead"><div class="lab">Source</div><div class="tr" style="background:transparent"></div><div class="vl">Cnt</div><div class="vl2">Rate</div></div>
+          <div class="abar"><div class="lab">GOAL</div><div class="tr"><i data-w="100" style="background:#057BE5"></i></div><div class="vl">118</div><div class="vl2">87.41%</div></div>
+          <div class="abar"><div class="lab">AllWeb</div><div class="tr"><i data-w="53" style="background:#2D90EE"></i></div><div class="vl">62</div><div class="vl2">56.88%</div></div>
+          <div class="abar"><div class="lab">EverQuote</div><div class="tr"><i data-w="26" style="background:#5BA7E6"></i></div><div class="vl">31</div><div class="vl2">75.61%</div></div>
+          <div class="abar"><div class="lab">MediaAlpha</div><div class="tr"><i data-w="8" style="background:#9CC4EC"></i></div><div class="vl">9</div><div class="vl2">40.91%</div></div>
+          <div class="abar"><div class="lab">Smart Fin.</div><div class="tr"><i data-w="6" style="background:#0C5FB0"></i></div><div class="vl">7</div><div class="vl2">77.78%</div></div>
+          <div class="abar"><div class="lab">QuoteWizard</div><div class="tr"><i data-w="4" style="background:#0A3A6B"></i></div><div class="vl">5</div><div class="vl2">55.56%</div></div>
+          <div class="abar"><div class="lab">Agency-gen.</div><div class="tr"><i data-w="4" style="background:#A7B2C2"></i></div><div class="vl">5</div><div class="vl2">71.43%</div></div>
+          <div class="pnote">Bars scale to the highest count in this panel, <b>118</b>. Rate is contacted divided by that source's leads.</div>
+        </div>
+
+        <div class="panel">
+          <div class="pt">Quoted<small>85 leads quoted</small></div>
+          <div class="abar ahead"><div class="lab">Source</div><div class="tr" style="background:transparent"></div><div class="vl">Cnt</div><div class="vl2">Rate</div></div>
+          <div class="abar"><div class="lab">GOAL</div><div class="tr"><i data-w="100" style="background:#057BE5"></i></div><div class="vl">48</div><div class="vl2">35.56%</div></div>
+          <div class="abar"><div class="lab">AllWeb</div><div class="tr"><i data-w="27" style="background:#2D90EE"></i></div><div class="vl">13</div><div class="vl2">11.93%</div></div>
+          <div class="abar"><div class="lab">EverQuote</div><div class="tr"><i data-w="25" style="background:#5BA7E6"></i></div><div class="vl">12</div><div class="vl2">29.27%</div></div>
+          <div class="abar"><div class="lab">MediaAlpha</div><div class="tr"><i data-w="8" style="background:#9CC4EC"></i></div><div class="vl">4</div><div class="vl2">18.18%</div></div>
+          <div class="abar"><div class="lab">Smart Fin.</div><div class="tr"><i data-w="6" style="background:#0C5FB0"></i></div><div class="vl">3</div><div class="vl2">33.33%</div></div>
+          <div class="abar"><div class="lab">Agency-gen.</div><div class="tr"><i data-w="6" style="background:#A7B2C2"></i></div><div class="vl">3</div><div class="vl2">42.86%</div></div>
+          <div class="abar"><div class="lab">QuoteWizard</div><div class="tr"><i data-w="4" style="background:#0A3A6B"></i></div><div class="vl">2</div><div class="vl2">22.22%</div></div>
+          <div class="pnote">Bars scale to the highest count in this panel, <b>48</b>. GOAL accounts for 48 of 85 Personal Lines quotes (56.47%) from 135 of 332 leads (40.66%).</div>
+        </div>
+
+        <div class="panel">
+          <div class="pt">Policies sold<small>6 policies bound</small></div>
+          <div class="abar ahead"><div class="lab">Source</div><div class="tr" style="background:transparent"></div><div class="vl">Cnt</div><div class="vl2">Rate</div></div>
+          <div class="abar"><div class="lab">GOAL</div><div class="tr"><i data-w="100" style="background:#057BE5"></i></div><div class="vl">3</div><div class="vl2">2.22%</div></div>
+          <div class="abar"><div class="lab">Agency-gen.</div><div class="tr"><i data-w="67" style="background:#A7B2C2"></i></div><div class="vl">2</div><div class="vl2">28.57%</div></div>
+          <div class="abar"><div class="lab">EverQuote</div><div class="tr"><i data-w="33" style="background:#5BA7E6"></i></div><div class="vl">1</div><div class="vl2">2.44%</div></div>
+          <div class="abar"><div class="lab">AllWeb</div><div class="tr"><i data-w="0" style="background:#2D90EE"></i></div><div class="vl">0</div><div class="vl2">0.00%</div></div>
+          <div class="abar"><div class="lab">MediaAlpha</div><div class="tr"><i data-w="0" style="background:#9CC4EC"></i></div><div class="vl">0</div><div class="vl2">0.00%</div></div>
+          <div class="abar"><div class="lab">Smart Fin.</div><div class="tr"><i data-w="0" style="background:#0C5FB0"></i></div><div class="vl">0</div><div class="vl2">0.00%</div></div>
+          <div class="abar"><div class="lab">QuoteWizard</div><div class="tr"><i data-w="0" style="background:#0A3A6B"></i></div><div class="vl">0</div><div class="vl2">0.00%</div></div>
+          <div class="pnote">Bars scale to the highest count in this panel, <b>3</b>. Rate is policies divided by that source's leads. Six policies across 332 leads; <b>162 leads remain open</b>. Agency-generated carries 2 policies on 7 leads.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="block" id="s4">
+      <div class="bhead"><span class="ix">04</span><div><h2>Stage-by-stage funnel</h2><p>Personal Lines sources with 40 or more leads &middot; May 1 &ndash; July 9, 2026</p></div></div>
+      <div class="split3">
+
+        <div class="fpanel">
+          <div class="pt">GOAL</div>
+          <div class="ps">135 leads &middot; June 2 &ndash; July 9, 2026</div>
+          <div class="fstep"><div class="lab">Leads</div><div class="fbar"><i style="background:#9cc4ec" data-w="100"></i></div><div class="cnt">135</div><div class="pct">100%</div></div>
+          <div class="fstep"><div class="lab">Contacted</div><div class="fbar"><i style="background:#3a92e0" data-w="87"></i></div><div class="cnt">118</div><div class="pct">87.41%</div></div>
+          <div class="fstep"><div class="lab">Quoted</div><div class="fbar"><i style="background:#0c5fb0" data-w="36"></i></div><div class="cnt">48</div><div class="pct">40.68%</div></div>
+          <div class="fstep"><div class="lab">Sold</div><div class="fbar"><i style="background:#00172D" data-w="2"></i></div><div class="cnt">3</div><div class="pct">6.25%</div></div>
+          <div class="fnote">Percentages are stage to stage. Bars are proportional to this source's leads. <b>89 leads remain open.</b></div>
+        </div>
+
+        <div class="fpanel">
+          <div class="pt">AllWeb</div>
+          <div class="ps">109 leads &middot; May 5 &ndash; July 6, 2026</div>
+          <div class="fstep"><div class="lab">Leads</div><div class="fbar"><i style="background:#9cc4ec" data-w="100"></i></div><div class="cnt">109</div><div class="pct">100%</div></div>
+          <div class="fstep"><div class="lab">Contacted</div><div class="fbar"><i style="background:#3a92e0" data-w="57"></i></div><div class="cnt">62</div><div class="pct">56.88%</div></div>
+          <div class="fstep"><div class="lab">Quoted</div><div class="fbar"><i style="background:#0c5fb0" data-w="12"></i></div><div class="cnt">13</div><div class="pct">20.97%</div></div>
+          <div class="fstep"><div class="lab">Sold</div><div class="fbar"><i style="background:#00172D" data-w="0"></i></div><div class="cnt">0</div><div class="pct">0.00%</div></div>
+          <div class="fnote">Percentages are stage to stage. Bars are proportional to this source's leads. <b>35 leads remain open.</b></div>
+        </div>
+
+        <div class="fpanel">
+          <div class="pt">EverQuote</div>
+          <div class="ps">41 leads &middot; June 8 &ndash; July 8, 2026</div>
+          <div class="fstep"><div class="lab">Leads</div><div class="fbar"><i style="background:#9cc4ec" data-w="100"></i></div><div class="cnt">41</div><div class="pct">100%</div></div>
+          <div class="fstep"><div class="lab">Contacted</div><div class="fbar"><i style="background:#3a92e0" data-w="76"></i></div><div class="cnt">31</div><div class="pct">75.61%</div></div>
+          <div class="fstep"><div class="lab">Quoted</div><div class="fbar"><i style="background:#0c5fb0" data-w="29"></i></div><div class="cnt">12</div><div class="pct">38.71%</div></div>
+          <div class="fstep"><div class="lab">Sold</div><div class="fbar"><i style="background:#00172D" data-w="2"></i></div><div class="cnt">1</div><div class="pct">8.33%</div></div>
+          <div class="fnote">Percentages are stage to stage. Bars are proportional to this source's leads. <b>22 leads remain open.</b></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="block" id="s5">
+      <div class="bhead"><span class="ix">05</span><div><h2>Like-for-like window</h2><p>Personal Lines &middot; June 2 &ndash; July 9, 2026</p></div></div>
+      <div class="panel">
+        <div class="pt">All sources measured over the same 38 days</div>
+        <table class="ltable stable">
+          <thead><tr>
+            <th>Source</th>
+            <th class="r">Leads</th>
+            <th class="r">Contacted</th>
+            <th class="r">Quoted</th>
+            <th class="r">Policies sold</th>
+            <th class="r">Contact rate</th>
+            <th class="r">Quote rate</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#057BE5"></span>GOAL</div></td>
+              <td class="r"><span class="big">135</span></td><td class="r"><span class="big">118</span></td><td class="r"><span class="big">48</span></td><td class="r"><span class="big">3</span></td>
+              <td class="r"><span class="big">87.41%</span></td><td class="r"><span class="big">35.56%</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#2D90EE"></span>AllWeb</div></td>
+              <td class="r"><span class="big">55</span></td><td class="r"><span class="big">46</span></td><td class="r"><span class="big">11</span></td><td class="r"><span class="big">0</span></td>
+              <td class="r"><span class="big">83.64%</span></td><td class="r"><span class="big">20.00%</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#5BA7E6"></span>EverQuote</div></td>
+              <td class="r"><span class="big">41</span></td><td class="r"><span class="big">31</span></td><td class="r"><span class="big">12</span></td><td class="r"><span class="big">1</span></td>
+              <td class="r"><span class="big">75.61%</span></td><td class="r"><span class="big">29.27%</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#0A3A6B"></span>QuoteWizard</div></td>
+              <td class="r"><span class="big">9</span></td><td class="r"><span class="big">5</span></td><td class="r"><span class="big">2</span></td><td class="r"><span class="big">0</span></td>
+              <td class="r"><span class="big">55.56%</span></td><td class="r"><span class="big">22.22%</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#0C5FB0"></span>Smart Financial</div></td>
+              <td class="r"><span class="big">5</span></td><td class="r"><span class="big">4</span></td><td class="r"><span class="big">2</span></td><td class="r"><span class="big">0</span></td>
+              <td class="r"><span class="big">80.00%</span></td><td class="r"><span class="big">40.00%</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#A7B2C2"></span>Agency-generated</div></td>
+              <td class="r"><span class="big">4</span></td><td class="r"><span class="big">2</span></td><td class="r"><span class="big">2</span></td><td class="r"><span class="big">2</span></td>
+              <td class="r"><span class="big">50.00%</span></td><td class="r"><span class="big">50.00%</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#9CC4EC"></span>MediaAlpha</div></td>
+              <td class="r"><span class="big">1</span></td><td class="r"><span class="big">1</span></td><td class="r"><span class="big">1</span></td><td class="r"><span class="big">0</span></td>
+              <td class="r"><span class="big">100.00%</span></td><td class="r"><span class="big">100.00%</span></td>
+            </tr>
+            <tr class="tot">
+              <td><div class="nm">Total</div></td>
+              <td class="r"><span class="big">250</span></td><td class="r"><span class="big">207</span></td><td class="r"><span class="big">78</span></td><td class="r"><span class="big">6</span></td>
+              <td class="r"><span class="big">82.80%</span></td><td class="r"><span class="big">31.20%</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pnote">This window starts on the date of the first GOAL lead, June 2, 2026, and runs to the export date. AllWeb's contact rate is <b>56.88%</b> across its full May 5 &ndash; July 6 range and <b>83.64%</b> within this window. MediaAlpha recorded 1 lead in this window and 21 before it. All six Personal Lines policies fall inside this window.</div>
+      </div>
+    </section>
+
+    <section class="block" id="s6">
+      <div class="bhead"><span class="ix">06</span><div><h2>Commercial and Life</h2><p>46 leads &middot; May 1 &ndash; July 9, 2026</p></div></div>
+      <div class="panel">
+        <div class="pt">Commercial pipeline<small>32 leads across four sources</small></div>
+        <table class="ltable stable">
+          <thead><tr>
+            <th>Source</th>
+            <th class="r">Leads</th>
+            <th class="r">Contacted</th>
+            <th class="r">Quoted</th>
+            <th class="r">Policies sold</th>
+            <th class="r">Contact rate</th>
+            <th class="r">Quote rate</th>
+            <th class="r">First lead</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#057BE5"></span>GOAL</div><span class="tag amber">Live Jun 26</span></td>
+              <td class="r"><span class="big">14</span></td><td class="r"><span class="big">9</span></td><td class="r"><span class="big">3</span></td><td class="r"><span class="big">0</span></td>
+              <td class="r"><span class="big">64.29%</span></td><td class="r"><span class="big">21.43%</span></td><td class="r"><span class="big">Jun 26</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#0fae8f"></span>Tivly</div><span class="tag amber">Small sample</span></td>
+              <td class="r"><span class="big">10</span></td><td class="r"><span class="big">10</span></td><td class="r"><span class="big">6</span></td><td class="r"><span class="big">3</span></td>
+              <td class="r"><span class="big">100.00%</span></td><td class="r"><span class="big">60.00%</span></td><td class="r"><span class="big">May 29</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#2D90EE"></span>AllWeb</div><span class="tag amber">Small sample</span></td>
+              <td class="r"><span class="big">5</span></td><td class="r"><span class="big">5</span></td><td class="r"><span class="big">1</span></td><td class="r"><span class="big">0</span></td>
+              <td class="r"><span class="big">100.00%</span></td><td class="r"><span class="big">20.00%</span></td><td class="r"><span class="big">Jun 2</span></td>
+            </tr>
+            <tr>
+              <td><div class="nm"><span class="bd" style="background:#A7B2C2"></span>Agency-generated</div><span class="tag amber">Small sample</span></td>
+              <td class="r"><span class="big">3</span></td><td class="r"><span class="big">2</span></td><td class="r"><span class="big">2</span></td><td class="r"><span class="big">2</span></td>
+              <td class="r"><span class="big">66.67%</span></td><td class="r"><span class="big">66.67%</span></td><td class="r"><span class="big">May 6</span></td>
+            </tr>
+            <tr class="tot">
+              <td><div class="nm">Total</div></td>
+              <td class="r"><span class="big">32</span></td><td class="r"><span class="big">26</span></td><td class="r"><span class="big">12</span></td><td class="r"><span class="big">5</span></td>
+              <td class="r"><span class="big">81.25%</span></td><td class="r"><span class="big">37.50%</span></td><td class="r"><span class="big">&mdash;</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pnote">Tivly delivered only into Commercial. Its 10 leads ran May 29 &ndash; June 22 and carry 3 of the 5 Commercial policies. GOAL Commercial went live <b>June 26, 2026</b>; its 14 leads have a median age of 7 days. Every source in this table sits below 15 leads, and the Commercial read carries a wide margin at this volume.</div>
+        <div class="pnote" style="border-top:1px solid var(--divider);margin-top:14px;">Life pipeline: AllWeb delivered <b>14 Life Only leads</b> between May 5 and May 17, 2026. 1 was contacted (7.14%); none were quoted or bound. No other source delivered a Life lead. These 14 leads are excluded from the Personal Lines comparison in sections 02 through 05.</div>
+      </div>
+    </section>
+
+    <section class="block" id="s7" style="margin-bottom:0;">
+      <div class="bhead"><span class="ix">07</span><div><h2>Recommendations</h2></div></div>
+      <div class="plan">
+        <div class="pstep"><div class="num">1</div><div><div class="h">Re-export dispositions at the 90-day mark</div><div class="b"><b>162 of 332</b> Personal Lines leads carry an Open status, including 89 of GOAL's 135 and 35 of AllWeb's 109. Six Personal Lines policies are recorded today. Policy counts and quote-to-bind rates move as open leads resolve, and every source in this report is measured against a different median lead age &mdash; <b>1 day</b> for QuoteWizard against <b>57 days</b> for MediaAlpha.</div></div></div>
+        <div class="pstep"><div class="num">2</div><div><div class="h">Review the quote-to-bind stage</div><div class="b">Personal Lines recorded <b>85 quotes and 6 bound policies</b>, a 7.06% quote-to-bind rate, against a 71.39% contact rate and a 25.60% quote rate on the same 332 leads. GOAL produced 48 of the 85 quotes (56.47%) and 3 of the 6 policies.</div></div></div>
+        <div class="pstep"><div class="num">3</div><div><div class="h">Route Life leads to a separate workflow</div><div class="b">AllWeb delivered <b>14 Life Only leads</b> between May 5 and May 17, 2026. 1 was contacted (7.14%); none reached a quote. Those 14 leads sit inside AllWeb's blended totals: including them moves AllWeb's contact rate from <b>62 of 109</b> Personal Lines leads (56.88%) to <b>68 of 128</b> across all pipelines (53.13%).</div></div></div>
+        <div class="pstep"><div class="num">4</div><div><div class="h">Re-measure QuoteWizard after a full 30 days</div><div class="b">All <b>9 QuoteWizard leads</b> were created on July 8 and July 9, 2026, a median lead age of 1 day. 5 contacted, 2 quoted, 0 bound. The current window is too short to compare against sources with 17 to 57 day median ages.</div></div></div>
+        <div class="pstep"><div class="num">5</div><div><div class="h">Confirm the MediaAlpha delivery status</div><div class="b">MediaAlpha delivered <b>22 leads between May 4 and June 6, 2026</b> and none since. Contact rate 40.91%, quote rate 18.18%, 0 policies. 4 of its 22 leads remain open.</div></div></div>
+        <div class="pstep"><div class="num">6</div><div><div class="h">Read the Commercial comparison at the next review</div><div class="b">Commercial carries <b>32 leads across four sources</b>, each under 15 leads. GOAL Commercial went live June 26, 2026 with 14 leads, 9 contacted, and 3 quoted. Tivly recorded 3 of the 5 Commercial policies from 10 leads delivered May 29 &ndash; June 22.</div></div></div>
+      </div>
+      <div class="pnote" style="border-top:none;padding-top:18px;">Source: Riverbend CRM disposition export, July 9, 2026. 378 leads created May 1 &ndash; July 9, 2026. Contacted, quoted, and bound flags as recorded in the export. Rates are calculated on leads. Vendor ad spend is not included in this export, so cost per policy is not reported. Agency-generated groups referrals, walk-ins, call-ins, and Facebook.</div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.querySelectorAll('[data-w]').forEach(b=>{b.style.width=b.dataset.w+'%';});
+  e.target.querySelectorAll('[data-h]').forEach(b=>{b.style.height=b.dataset.h+'%';});
+  e.target.querySelectorAll('.seg').forEach(s=>{const d=+s.dataset.dash;const o=+(s.dataset.offset||0);
+    s.setAttribute('stroke-dashoffset', -o);
+    s.style.transition='stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1)';
+    requestAnimationFrame(()=>{ s.setAttribute('stroke-dasharray', d+' '+(100-d)); });});
+  io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.fpanel,.split,.split3,.stack,.panel').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
